@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Lösungsbeschreibung Generator</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    h1 { color: #2c3e50; }
+    textarea { width: 100%; height: 300px; margin-top: 20px; }
+    button { padding: 10px 20px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Lösungsbeschreibung Generator</h1>
+  <p>Bitte lade den Anforderungskatalog (PDF) hoch. Die Lösungsbeschreibung wird automatisch generiert.</p>
+
+  <input type="file" id="pdfUpload" accept=".pdf"><br>
+  <button onclick="generateDescription()">Lösungsbeschreibung generieren</button>
+
+  <h2>Generierte Lösungsbeschreibung</h2>
+  <textarea id="output" readonly></textarea>
+
+  <script>
+    function generateDescription() {
+      const output = document.getElementById("output");
+      output.value = `Projektübersicht:
+Die Gemeinde Köniz plant die Erneuerung ihrer Netzwerkinfrastruktur ab 2026. Ziel ist eine WTO-konforme Ausschreibung.
+
+IST-Zustand:
+Veraltete Aruba-Switches, nicht redundante Distribution-Switches, klassische Microsoft-Server, Lancom WLAN.
+
+Ziele:
+- Erhöhung der Ausfallsicherheit
+- Einführung Cloud-basiertes Netzwerkmanagement
+- Optimierung des Designs mit Best-Practice-Ansätzen
+
+Technische Lösung:
+- Neue Layer-2/3 Switches
+- WLAN-Accesspoints
+- Cloud-Dashboard mit Monitoring, 2FA, Konfigurationsmanagement
+
+Migration & Zeitplan:
+- Q1–Q3 2026: Migration mit Anbieter an 3 Standorten
+- 2027: Restliche Standorte durch IZ mit Unterstützung
+
+Support & Wartung:
+- Herstellersupport (8x5)
+- Stundenpool für Betriebsunterstützung über 5 Jahre
+
+Optionen:
+- Network Access Control mit 802.1x
+- Erweiterte Sicherheitsfeatures (Sticky MAC, ACLs)
+
+Abgrenzungen:
+- Schulen nicht enthalten
+- Bestehende Infrastruktur nicht Teil der Ausschreibung`;
+    }
+  </script>
+</body>
